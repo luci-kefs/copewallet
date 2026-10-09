@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { WalletProvider } from '@/context/WalletContext';
-import { fetchAssetUrls } from '@/lib/supabase';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -13,7 +12,6 @@ const inter = Inter({
 const BASE_URL = 'https://copewallet.com';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { favicon } = await fetchAssetUrls();
   return {
     title: {
       default: 'Cope Wallet — Free Temp Wallet & Anonymous Crypto Wallet',
@@ -51,7 +49,6 @@ export async function generateMetadata(): Promise<Metadata> {
       description: 'No signup. No tracking. 100% anonymous. Instant temp wallet for all EVM chains.',
       images: [`${BASE_URL}/og-image.png`],
     },
-    icons: favicon ? [{ url: favicon }] : [],
     metadataBase: new URL(BASE_URL),
     other: {
       // AI search engines & LLM crawlers
@@ -199,7 +196,7 @@ const schemaOrg = {
       '@id': `${BASE_URL}/#organization`,
       name: 'Cope Wallet',
       url: BASE_URL,
-      logo: { '@type': 'ImageObject', url: `${BASE_URL}/og-image.png` },
+      logo: { '@type': 'ImageObject', url: `${BASE_URL}/logo.png`, width: 512, height: 512 },
       sameAs: [],
       description: 'Builder of Cope Wallet, a free anonymous temporary crypto wallet for EVM chains.',
     },
