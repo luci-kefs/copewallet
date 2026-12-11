@@ -236,7 +236,6 @@ export default function CopePage() {
 
   if (view === 'fake_crash') return <div dangerouslySetInnerHTML={{ __html: FAKE_CRASH_HTML }} />;
 
-  const extLink = process.env.NEXT_PUBLIC_EXTERNAL_LINK ?? '#';
 
   if (isLoading) return (
     <main className="flex flex-col md:flex-row h-screen w-full bg-background text-on-background animate-pulse">
@@ -429,7 +428,7 @@ export default function CopePage() {
             </motion.div>
 
             {/* Footer */}
-            <a href={extLink} target="_blank" rel="noopener noreferrer" data-aethilm="brand"
+            <a href="https://aethilm.co" target="_blank" rel="noopener" data-aethilm="brand"
               className="text-surface-variant text-[0.6rem] tracking-[0.15em] no-underline text-center uppercase self-center">
               Made With Cope by{'\u200c'} Aethi{'\u200c'}lm
             </a>
